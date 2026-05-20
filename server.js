@@ -21,8 +21,32 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use(cookieParser());
 
+// Force UTF-8 charset for all HTML responses
+app.use((req, res, next) => {
+  const send = res.send.bind(res);
+  res.send = function(body) {
+    if (res.getHeader('content-type') && res.getHeader('content-type').includes('text/html')) {
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    }
+    return send(body);
+  };
+  next();
+});
+
 // ─── STATIC FILES ─────────────────────────────────────────────────────────────
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, 'public'), {
+  setHeaders: (res, filePath) => {
+    if (filePath.endsWith('.html')) {
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    }
+    if (filePath.endsWith('.css')) {
+      res.setHeader('Content-Type', 'text/css; charset=utf-8');
+    }
+    if (filePath.endsWith('.js')) {
+      res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+    }
+  }
+}));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // ─── API ROUTES ───────────────────────────────────────────────────────────────
