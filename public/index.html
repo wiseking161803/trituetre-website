@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">CLB Trí Tuệ Trẻ — Cờ Vua & Tư Duy</title>
+  <meta name="description" id="page-desc" content="CLB Trí Tuệ Trẻ — Nơi rèn luyện tư duy chiến lược qua cờ vua, trí tuệ nhân tạo và ngoại ngữ." />
+  <meta property="og:title" content="CLB Trí Tuệ Trẻ" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://trituetre.com.vn" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♟️</text></svg>" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="/" class="nav-logo">
+      <span class="logo-icon">♟</span>
+      <span class="logo-text">Trí Tuệ Trẻ</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about">Giới thiệu</a></li>
+      <li><a href="#activities">Hoạt động</a></li>
+      <li><a href="#achievements">Thành tích</a></li>
+      <li><a href="#gallery">Thư viện</a></li>
+      <li><a href="#programs">Chương trình</a></li>
+      <li><a href="#contact">Liên hệ</a></li>
+      <li>
+        <a href="https://hocvien.trituetre.com.vn" class="nav-cta" target="_blank" rel="noopener">
+          Vào Học Viện →
+        </a>
+      </li>
+    </ul>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-chess-board" aria-hidden="true">
+    <div class="chess-grid" id="chess-grid"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge animate-fade-up">CLB Trí Tuệ Trẻ</div>
+    <h1 class="hero-title animate-fade-up delay-1" id="hero-title">Nơi Rèn Luyện<br/><span class="gradient-text">Tư Duy Chiến Lược</span></h1>
+    <p class="hero-subtitle animate-fade-up delay-2" id="hero-subtitle">Nơi rèn luyện tư duy — Nơi khơi nguồn trí tuệ</p>
+    <div class="hero-actions animate-fade-up delay-3">
+      <a href="https://hocvien.trituetre.com.vn" class="btn-primary" id="hero-cta" target="_blank" rel="noopener">
+        <span>Khám phá Học Viện</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#about" class="btn-secondary">Tìm hiểu thêm</a>
+    </div>
+    <div class="hero-scroll-hint animate-fade-up delay-4">
+      <div class="scroll-line"></div>
+      <span>Cuộn xuống</span>
+    </div>
+  </div>
+  <!-- Floating chess pieces -->
+  <div class="floating-pieces" aria-hidden="true">
+    <span class="fp fp-1">♔</span>
+    <span class="fp fp-2">♕</span>
+    <span class="fp fp-3">♖</span>
+    <span class="fp fp-4">♗</span>
+    <span class="fp fp-5">♘</span>
+    <span class="fp fp-6">♙</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     STATS BAR
+════════════════════════════════════════════════════════════ -->
+<section class="stats-bar">
+  <div class="stats-container" id="stats-container">
+    <!-- Populated by JS -->
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     ABOUT
+════════════════════════════════════════════════════════════ -->
+<section class="section about-section" id="about">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Giới thiệu</div>
+      <h2 class="section-title" id="about-title">Về CLB Trí Tuệ Trẻ</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text-col">
+        <p class="about-text" id="about-content">Đang tải...</p>
+        <a href="#programs" class="btn-outline">Xem chương trình học →</a>
+      </div>
+      <div class="about-visual-col">
+        <div class="about-chess-art" aria-hidden="true">
+          <div class="chess-art-board">
+            <div class="chess-art-grid" id="about-chess-grid"></div>
+          </div>
+          <div class="chess-art-piece king">♚</div>
+          <div class="chess-art-glow"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     ACTIVITIES
+════════════════════════════════════════════════════════════ -->
+<section class="section activities-section" id="activities">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Hoạt động</div>
+      <h2 class="section-title">Những gì chúng tôi làm</h2>
+      <p class="section-desc">CLB Trí Tuệ Trẻ không chỉ là cờ vua — chúng tôi đang xây dựng một hệ sinh thái phát triển toàn diện.</p>
+    </div>
+    <div class="activities-grid" id="activities-grid">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     ACHIEVEMENTS
+════════════════════════════════════════════════════════════ -->
+<section class="section achievements-section" id="achievements">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Thành tích</div>
+      <h2 class="section-title">Dấu mốc tự hào</h2>
+      <p class="section-desc">Những thành tích chứng minh nỗ lực và tài năng của các học viên CLB.</p>
+    </div>
+    <div class="achievements-timeline" id="achievements-timeline">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     GALLERY
+════════════════════════════════════════════════════════════ -->
+<section class="section gallery-section" id="gallery">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Thư viện ảnh</div>
+      <h2 class="section-title">Khoảnh khắc đáng nhớ</h2>
+    </div>
+    <div class="gallery-grid" id="gallery-grid">
+      <!-- Populated by JS or placeholder -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     PROGRAMS
+════════════════════════════════════════════════════════════ -->
+<section class="section programs-section" id="programs">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Chương trình học</div>
+      <h2 class="section-title">Hành trình tri thức</h2>
+      <p class="section-desc">Từ cờ vua đến AI, ngoại ngữ và sách — chúng tôi đồng hành cùng bạn trên mọi chặng đường.</p>
+    </div>
+    <div class="programs-grid" id="programs-grid">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     CONTACT
+════════════════════════════════════════════════════════════ -->
+<section class="section contact-section" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Liên hệ</div>
+      <h2 class="section-title">Kết nối với chúng tôi</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info" id="contact-info">
+        <div class="contact-item" id="ci-address">
+          <div class="ci-icon">📍</div>
+          <div class="ci-text">
+            <strong>Địa chỉ</strong>
+            <span id="contact-address">TP. Hồ Chí Minh, Việt Nam</span>
+          </div>
+        </div>
+        <div class="contact-item" id="ci-phone">
+          <div class="ci-icon">📞</div>
+          <div class="ci-text">
+            <strong>Điện thoại</strong>
+            <span id="contact-phone">Đang cập nhật...</span>
+          </div>
+        </div>
+        <div class="contact-item" id="ci-email">
+          <div class="ci-icon">✉️</div>
+          <div class="ci-text">
+            <strong>Email</strong>
+            <span id="contact-email">Đang cập nhật...</span>
+          </div>
+        </div>
+        <div class="contact-socials" id="contact-socials">
+          <a href="#" class="social-btn facebook" id="contact-facebook-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Facebook
+          </a>
+          <a href="#" class="social-btn zalo" id="contact-zalo-btn">
+            <span style="font-weight:800;font-size:14px">Z</span>
+            Zalo
+          </a>
+        </div>
+      </div>
+      <form class="contact-form" id="contact-form">
+        <h3>Gửi tin nhắn cho chúng tôi</h3>
+        <div class="form-group">
+          <input type="text" id="form-name" placeholder="Họ và tên *" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <input type="email" id="form-email" placeholder="Email" />
+          </div>
+          <div class="form-group">
+            <input type="tel" id="form-phone" placeholder="Số điện thoại" />
+          </div>
+        </div>
+        <div class="form-group">
+          <textarea id="form-message" placeholder="Nội dung tin nhắn *" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn-primary form-submit" id="form-submit-btn">
+          <span>Gửi tin nhắn</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+        <div id="form-status" class="form-status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <span class="logo-icon">♟</span>
+      <span class="logo-text">Trí Tuệ Trẻ</span>
+    </div>
+    <p class="footer-text" id="footer-text">© 2026 CLB Trí Tuệ Trẻ. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="https://hocvien.trituetre.com.vn" target="_blank" rel="noopener">Học Viện Online</a>
+      <a href="/admin">Admin</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close">✕</button>
+  <img src="" alt="" id="lightbox-img" />
+  <p class="lightbox-caption" id="lightbox-caption"></p>
+</div>
+
+<script src="/js/main.js"></script>
+</body>
+</html>
