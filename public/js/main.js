@@ -230,7 +230,53 @@
     });
   }, { passive: true });
 
+
+  // ── Schedule Modal ─────────────────────────────────────────────
+  const activitiesGrid = document.getElementById('activities-grid');
+  if (activitiesGrid) {
+    activitiesGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('.activity-card');
+      if (!card) return;
+      const title = card.querySelector('.activity-title');
+      if (title && title.textContent.toLowerCase().includes('cờ vua')) {
+        document.getElementById('schedule-modal').classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+    });
+  }
+  
+  const scheduleModalClose = document.getElementById('schedule-modal-close');
+  if (scheduleModalClose) {
+    scheduleModalClose.addEventListener('click', () => {
+      document.getElementById('schedule-modal').classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  }
+  
+  const scheduleModal = document.getElementById('schedule-modal');
+  if (scheduleModal) {
+    scheduleModal.addEventListener('click', (e) => {
+      if (e.target === scheduleModal) {
+        scheduleModal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+  }
+  
+  // Tabs logic
+  document.querySelectorAll('.schedule-tab').forEach(tab => {
+    tab.addEventListener('click', (e) => {
+      document.querySelectorAll('.schedule-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.schedule-pane').forEach(p => p.classList.remove('active'));
+      
+      const target = e.target.getAttribute('data-target');
+      e.target.classList.add('active');
+      document.getElementById(target).classList.add('active');
+    });
+  });
+
 })();
+
 
 // ── Helpers ────────────────────────────────────────────────────
 

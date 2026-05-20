@@ -264,7 +264,73 @@
   </div>
 </footer>
 
-<!-- Lightbox -->
+
+<!-- Schedule Modal -->
+<div class="schedule-modal" id="schedule-modal">
+  <div class="schedule-modal-content">
+    <button class="schedule-modal-close" id="schedule-modal-close">✕</button>
+    <h3 class="schedule-title">Lịch Học Cờ Vua</h3>
+    
+    <div class="schedule-tabs">
+      <div class="schedule-tab active" data-target="pane-offline">Offline (Tại CLB)</div>
+      <div class="schedule-tab" data-target="pane-online">Online (Trực tuyến)</div>
+    </div>
+    
+    <div class="schedule-pane active" id="pane-offline">
+      <table class="schedule-table">
+        <thead>
+          <tr>
+            <th>Lớp</th>
+            <th>Lịch học</th>
+            <th>Thời gian</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cơ bản</td>
+            <td>Thứ 7 & CN</td>
+            <td>08:00 - 09:30</td>
+          </tr>
+          <tr>
+            <td>Nâng cao 1</td>
+            <td>Thứ 7 & CN</td>
+            <td>09:30 - 11:00</td>
+          </tr>
+          <tr>
+            <td>Đội tuyển</td>
+            <td>Thứ 3 & Thứ 5</td>
+            <td>18:00 - 20:00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="schedule-pane" id="pane-online">
+      <table class="schedule-table">
+        <thead>
+          <tr>
+            <th>Lớp</th>
+            <th>Lịch học</th>
+            <th>Thời gian</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cơ bản (Online)</td>
+            <td>Thứ 2 & Thứ 4</td>
+            <td>19:00 - 20:30</td>
+          </tr>
+          <tr>
+            <td>Nâng cao (Online)</td>
+            <td>Thứ 4 & Thứ 6</td>
+            <td>19:00 - 20:30</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+\n<!-- Lightbox -->
 <div class="lightbox" id="lightbox">
   <button class="lightbox-close" id="lightbox-close">✕</button>
   <img src="" alt="" id="lightbox-img" />

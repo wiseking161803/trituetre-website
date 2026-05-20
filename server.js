@@ -66,9 +66,9 @@ app.get('*', (req, res) => {
 async function start() {
   try {
     await migrate();
-    app.listen(PORT, () => {
-      console.log(`🌐 Trí Tuệ Trẻ website running on http://localhost:${PORT}`);
-      console.log(`🔑 Admin dashboard: http://localhost:${PORT}/admin`);
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`🌐 Trí Tuệ Trẻ website running on port ${PORT}`);
+      console.log(`🔑 Admin dashboard ready`);
     });
   } catch (err) {
     console.error('Failed to start server:', err);
