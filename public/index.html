@@ -3,340 +3,676 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title id="page-title">CLB Trí Tuệ Trẻ — Cờ Vua & Tư Duy</title>
-  <meta name="description" id="page-desc" content="CLB Trí Tuệ Trẻ — Nơi rèn luyện tư duy chiến lược qua cờ vua, trí tuệ nhân tạo và ngoại ngữ." />
-  <meta property="og:title" content="CLB Trí Tuệ Trẻ" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trituetre.com.vn" />
+  <title id="meta-title">CLB Cờ Vua Trí Tuệ Trẻ — Cờ Vua, Học Viện Online & Phát Triển Tư Duy</title>
+  <meta name="description" id="meta-description" content="CLB Cờ Vua Trí Tuệ Trẻ (96A đường DB13, phường Bến Cát, TP. Hồ Chí Minh) — Đào tạo cờ vua bài bản từ 4 tuổi đến đội tuyển, kết nối Học viện Online Vương Quốc Cờ Vua và Góc Kiến." />
+  <meta property="og:title" content="CLB Cờ Vua Trí Tuệ Trẻ — Cổng Thông Tin & Học Viện Online" />
+  <meta property="og:description" content="Nơi rèn luyện tư duy và bản lĩnh trên 64 ô cờ — Kết nối Học viện Vương Quốc Cờ Vua, Làng Mầm Non 4–6 tuổi, Góc Kiến & YouTube @CoVuaTriTueTre." />
+  <meta property="og:image" content="/images/art/hero-portal.jpg" />
+  <link rel="icon" type="image/png" href="/images/brand/favicon.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;700&subset=vietnamese&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/main.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♟️</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-<!-- ═══════════════════════════════════════════════════════════
-     NAVBAR
-════════════════════════════════════════════════════════════ -->
-<nav class="navbar" id="navbar">
-  <div class="nav-container">
-    <a href="/" class="nav-logo">
-      <span class="logo-icon">♟</span>
-      <span class="logo-text">Trí Tuệ Trẻ</span>
-    </a>
-    <ul class="nav-links" id="nav-links">
-      <li><a href="#about">Giới thiệu</a></li>
-      <li><a href="#activities">Hoạt động</a></li>
-      <li><a href="#achievements">Thành tích</a></li>
-      <li><a href="#gallery">Thư viện</a></li>
-      <li><a href="#programs">Chương trình</a></li>
-      <li><a href="#contact">Liên hệ</a></li>
-      <li>
-        <a href="https://hocvien.trituetre.com.vn" class="nav-cta" target="_blank" rel="noopener">
-          Vào Học Viện →
-        </a>
-      </li>
-    </ul>
-    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
+  <!-- Announcement strip -->
+  <div class="announcement-bar" id="announcement-bar" hidden>
+    <div class="container announcement-inner">
+      <div class="announcement-content">
+        <span class="ann-pill">TIN MỚI</span>
+        <span id="announcement-text">CLB Cờ Vua Trí Tuệ Trẻ đạt Cúp Vô Địch & 4 HCV tại 24th ASEAN+ Singapore 2026</span>
+        <a href="#contact" class="ann-link">Đăng ký học thử →</a>
+      </div>
+      <button type="button" class="ann-close" id="announcement-close" aria-label="Đóng thông báo">✕</button>
+    </div>
   </div>
-</nav>
 
-<!-- ═══════════════════════════════════════════════════════════
-     HERO
-════════════════════════════════════════════════════════════ -->
-<section class="hero" id="hero">
-  <div class="hero-chess-board" aria-hidden="true">
-    <div class="chess-grid" id="chess-grid"></div>
-  </div>
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <div class="hero-badge animate-fade-up">CLB Trí Tuệ Trẻ</div>
-    <h1 class="hero-title animate-fade-up delay-1" id="hero-title">Nơi Rèn Luyện<br/><span class="gradient-text">Tư Duy Chiến Lược</span></h1>
-    <p class="hero-subtitle animate-fade-up delay-2" id="hero-subtitle">Nơi rèn luyện tư duy — Nơi khơi nguồn trí tuệ</p>
-    <div class="hero-actions animate-fade-up delay-3">
-      <a href="https://hocvien.trituetre.com.vn" class="btn-primary" id="hero-cta" target="_blank" rel="noopener">
-        <span>Khám phá Học Viện</span>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  <!-- Sticky Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="nav-brand">
+        <img src="/images/brand/crest-medallion.png" alt="Logo CLB Cờ Vua Trí Tuệ Trẻ" class="nav-crest" width="44" height="44" />
+        <div class="nav-brand-text">
+          <span class="brand-name">CLB TRÍ TUỆ TRẺ</span>
+          <span class="brand-sub">Cờ Vua &amp; Tư Duy · Bến Cát</span>
+        </div>
       </a>
-      <a href="#about" class="btn-secondary">Tìm hiểu thêm</a>
-    </div>
-    <div class="hero-scroll-hint animate-fade-up delay-4">
-      <div class="scroll-line"></div>
-      <span>Cuộn xuống</span>
-    </div>
-  </div>
-  <!-- Floating chess pieces -->
-  <div class="floating-pieces" aria-hidden="true">
-    <span class="fp fp-1">♔</span>
-    <span class="fp fp-2">♕</span>
-    <span class="fp fp-3">♖</span>
-    <span class="fp fp-4">♗</span>
-    <span class="fp fp-5">♘</span>
-    <span class="fp fp-6">♙</span>
-  </div>
-</section>
 
-<!-- ═══════════════════════════════════════════════════════════
-     STATS BAR
-════════════════════════════════════════════════════════════ -->
-<section class="stats-bar">
-  <div class="stats-container" id="stats-container">
-    <!-- Populated by JS -->
-  </div>
-</section>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#portals">Hệ sinh thái</a>
+        <a href="#roadmap">Lộ trình &amp; Lịch học</a>
+        <a href="#achievements">Thành tích &amp; HLV</a>
+        <a href="#videos">Video</a>
+        <a href="#gallery">Thư viện</a>
+        <a href="#contact">Liên hệ</a>
+      </nav>
 
-<!-- ═══════════════════════════════════════════════════════════
-     ABOUT
-════════════════════════════════════════════════════════════ -->
-<section class="section about-section" id="about">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-tag">Giới thiệu</div>
-      <h2 class="section-title" id="about-title">Về CLB Trí Tuệ Trẻ</h2>
-    </div>
-    <div class="about-grid">
-      <div class="about-text-col">
-        <p class="about-text" id="about-content">Đang tải...</p>
-        <a href="#programs" class="btn-outline">Xem chương trình học →</a>
-      </div>
-      <div class="about-visual-col">
-        <div class="about-chess-art" aria-hidden="true">
-          <div class="chess-art-board">
-            <div class="chess-art-grid" id="about-chess-grid"></div>
-          </div>
-          <div class="chess-art-piece king">♚</div>
-          <div class="chess-art-glow"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════
-     ACTIVITIES
-════════════════════════════════════════════════════════════ -->
-<section class="section activities-section" id="activities">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-tag">Hoạt động</div>
-      <h2 class="section-title">Những gì chúng tôi làm</h2>
-      <p class="section-desc">CLB Trí Tuệ Trẻ không chỉ là cờ vua — chúng tôi đang xây dựng một hệ sinh thái phát triển toàn diện.</p>
-    </div>
-    <div class="activities-grid" id="activities-grid">
-      <!-- Populated by JS -->
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════
-     ACHIEVEMENTS
-════════════════════════════════════════════════════════════ -->
-<section class="section achievements-section" id="achievements">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-tag">Thành tích</div>
-      <h2 class="section-title">Dấu mốc tự hào</h2>
-      <p class="section-desc">Những thành tích chứng minh nỗ lực và tài năng của các học viên CLB.</p>
-    </div>
-    <div class="achievements-timeline" id="achievements-timeline">
-      <!-- Populated by JS -->
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════
-     GALLERY
-════════════════════════════════════════════════════════════ -->
-<section class="section gallery-section" id="gallery">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-tag">Thư viện ảnh</div>
-      <h2 class="section-title">Khoảnh khắc đáng nhớ</h2>
-    </div>
-    <div class="gallery-grid" id="gallery-grid">
-      <!-- Populated by JS or placeholder -->
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════
-     PROGRAMS
-════════════════════════════════════════════════════════════ -->
-<section class="section programs-section" id="programs">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-tag">Chương trình học</div>
-      <h2 class="section-title">Hành trình tri thức</h2>
-      <p class="section-desc">Từ cờ vua đến AI, ngoại ngữ và sách — chúng tôi đồng hành cùng bạn trên mọi chặng đường.</p>
-    </div>
-    <div class="programs-grid" id="programs-grid">
-      <!-- Populated by JS -->
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════
-     CONTACT
-════════════════════════════════════════════════════════════ -->
-<section class="section contact-section" id="contact">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-tag">Liên hệ</div>
-      <h2 class="section-title">Kết nối với chúng tôi</h2>
-    </div>
-    <div class="contact-grid">
-      <div class="contact-info" id="contact-info">
-        <div class="contact-item" id="ci-address">
-          <div class="ci-icon">📍</div>
-          <div class="ci-text">
-            <strong>Địa chỉ</strong>
-            <span id="contact-address">TP. Hồ Chí Minh, Việt Nam</span>
-          </div>
-        </div>
-        <div class="contact-item" id="ci-phone">
-          <div class="ci-icon">📞</div>
-          <div class="ci-text">
-            <strong>Điện thoại</strong>
-            <span id="contact-phone">Đang cập nhật...</span>
-          </div>
-        </div>
-        <div class="contact-item" id="ci-email">
-          <div class="ci-icon">✉️</div>
-          <div class="ci-text">
-            <strong>Email</strong>
-            <span id="contact-email">Đang cập nhật...</span>
-          </div>
-        </div>
-        <div class="contact-socials" id="contact-socials">
-          <a href="#" class="social-btn facebook" id="contact-facebook-btn">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            Facebook
-          </a>
-          <a href="#" class="social-btn zalo" id="contact-zalo-btn">
-            <span style="font-weight:800;font-size:14px">Z</span>
-            Zalo
-          </a>
-        </div>
-      </div>
-      <form class="contact-form" id="contact-form">
-        <h3>Gửi tin nhắn cho chúng tôi</h3>
-        <div class="form-group">
-          <input type="text" id="form-name" placeholder="Họ và tên *" required />
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <input type="email" id="form-email" placeholder="Email" />
-          </div>
-          <div class="form-group">
-            <input type="tel" id="form-phone" placeholder="Số điện thoại" />
-          </div>
-        </div>
-        <div class="form-group">
-          <textarea id="form-message" placeholder="Nội dung tin nhắn *" rows="4" required></textarea>
-        </div>
-        <button type="submit" class="btn-primary form-submit" id="form-submit-btn">
-          <span>Gửi tin nhắn</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      <div class="nav-actions">
+        <a href="https://hocvien.trituetre.com.vn" target="_blank" rel="noopener" class="btn btn-gold btn-sm nav-cta" id="nav-cta">
+          <span>Vào Học Viện</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Mở menu" aria-expanded="false">
+          <span></span><span></span><span></span>
         </button>
-        <div id="form-status" class="form-status"></div>
-      </form>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="#portals" class="drawer-link">Hệ sinh thái Cờ Vua</a>
+      <a href="#roadmap" class="drawer-link">Lộ trình &amp; Lịch học</a>
+      <a href="#achievements" class="drawer-link">HLV &amp; Bảng vàng thành tích</a>
+      <a href="#videos" class="drawer-link">Góc Video @CoVuaTriTueTre</a>
+      <a href="#gallery" class="drawer-link">Thư viện khoảnh khắc</a>
+      <a href="#ecosystem" class="drawer-link">Hoạt động mở rộng &amp; AI</a>
+      <a href="#contact" class="drawer-link">Đăng ký học thử &amp; Liên hệ</a>
+      <a href="https://hocvien.trituetre.com.vn" target="_blank" rel="noopener" class="btn btn-gold drawer-cta">Vào Học Viện Online ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         SECTION 1: HERO — CỔNG VƯƠNG QUỐC CỜ VUA
+    ════════════════════════════════════════════════════════════════════════ -->
+    <section class="hero" id="hero">
+      <div class="hero-bg">
+        <img src="/images/art/hero-portal.jpg" alt="Cổng Vương Quốc Cờ Vua CLB Trí Tuệ Trẻ" class="hero-bg-img" />
+        <div class="hero-scrim"></div>
+        <canvas id="hero-particles" class="hero-particles" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <div class="hero-eyebrow" id="hero-badge">CLB CỜ VUA TRÍ TUỆ TRẺ · THÀNH LẬP 06/2023</div>
+          <h1 class="hero-title">
+            <span id="hero-title">Nơi Rèn Luyện Tư Duy</span>
+            <span class="gold-gradient-text" id="hero-title-highlight">Vững Bước Trên 64 Ô Cờ</span>
+          </h1>
+          <p class="hero-subtitle" id="hero-subtitle">
+            Đào tạo cờ vua bài bản từ 4 tuổi đến đội tuyển tại Bến Cát (TP.HCM), kết nối Học viện Online Vương Quốc Cờ Vua, kho ~200 video bài giảng và các đấu trường Quốc gia – Đông Nam Á.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="https://hocvien.trituetre.com.vn" target="_blank" rel="noopener" class="btn btn-gold btn-lg" id="hero-cta-btn">
+              <span id="hero-cta-text">Vào Học Viện Online</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="#contact" class="btn btn-glass btn-lg">
+              <span>Đăng ký học thử</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="portal-dock" aria-label="Truy cập nhanh hệ sinh thái">
+            <a href="https://hocvien.trituetre.com.vn" target="_blank" rel="noopener" class="dock-pill">
+              <span class="dock-dot emerald"></span>
+              <span>Vương Quốc Cờ Vua</span>
+              <span class="dock-arrow">↗</span>
+            </a>
+            <a href="https://hocvien.trituetre.com.vn/mam-non" target="_blank" rel="noopener" class="dock-pill">
+              <span class="dock-dot amber"></span>
+              <span>Làng Mầm Non (4–6t)</span>
+              <span class="dock-arrow">↗</span>
+            </a>
+            <a href="https://gokien.trituetre.com.vn" target="_blank" rel="noopener" class="dock-pill">
+              <span class="dock-dot purple"></span>
+              <span>Góc Kiến Woodpecker</span>
+              <span class="dock-arrow">↗</span>
+            </a>
+            <a href="#videos" class="dock-pill">
+              <span class="dock-dot crimson"></span>
+              <span>YouTube @CoVuaTriTueTre</span>
+              <span class="dock-arrow">↓</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="royal-showcase-card">
+            <div class="showcase-head">
+              <img src="/images/brand/crest-medallion.png" alt="Huy hiệu CLB Cờ Vua Trí Tuệ Trẻ" class="showcase-crest" width="84" height="84" />
+              <div>
+                <div class="showcase-kicker">CỔNG ĐIỀU HƯỚNG CHÍNH THỨC</div>
+                <div class="showcase-name">CLB Cờ Vua Trí Tuệ Trẻ</div>
+                <div class="showcase-loc">96A đường DB13, P. Bến Cát, TP.HCM</div>
+              </div>
+            </div>
+
+            <div class="showcase-highlight">
+              <div class="hl-badge">CHESS TOUR 2026</div>
+              <p>Cúp Vô Địch &amp; 4 HCV <strong>24th ASEAN+ Singapore</strong> · <strong>12 HCV · 7 HCB · 24 HCĐ</strong> Giải CLB Quốc Gia TP.HCM</p>
+            </div>
+
+            <div class="hero-stats-grid" id="hero-stats-grid">
+              <!-- Populated dynamically by main.js -->
+            </div>
+
+            <div class="showcase-footer">
+              <span>HLV Trưởng: <strong>Huỳnh Nguyễn Anh Quân</strong></span>
+              <a href="#roadmap" class="showcase-link">Xem lịch học →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#portals" class="scroll-cue" aria-label="Cuộn xuống xem hệ sinh thái">
+        <span>Khám phá hệ sinh thái</span>
+        <span class="scroll-mouse"></span>
+      </a>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         SECTION 2: CỔNG HỆ SINH THÁI 3D (WARM IVORY PARCHMENT)
+    ════════════════════════════════════════════════════════════════════════ -->
+    <section class="section section-ivory" id="portals">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">ĐIỀU HƯỚNG HỆ SINH THÁI</span>
+          <h2 class="section-title">Cổng Kết Nối Trí Tuệ Trẻ</h2>
+          <p class="section-desc">
+            Từ nền tảng học tập trực tuyến mô phỏng thế giới kỳ ảo, lớp mầm non cổ tích, luyện chiến thuật chuyên sâu đến cộng đồng video &amp; hoạt động thực tế.
+          </p>
+        </div>
+
+        <div class="portals-grid">
+          <!-- Portal 1: Vương Quốc Cờ Vua -->
+          <article class="portal-card tilt-card reveal" data-accent="emerald">
+            <div class="portal-media">
+              <img src="/images/art/portal-kingdom.jpg" alt="Học Viện Online Vương Quốc Cờ Vua" loading="lazy" />
+              <span class="portal-tag tag-emerald">RPG Học Viện</span>
+            </div>
+            <div class="portal-body">
+              <div class="portal-domain">hocvien.trituetre.com.vn</div>
+              <h3>Vương Quốc Cờ Vua</h3>
+              <p>
+                Học viện trực tuyến với 12 vùng đất khám phá, hệ thống Sao Tri Thức, Xu Cờ, Tháp Kỳ Vương, đấu trường Blitz 3+2 và bảng xếp hạng tháng — học sinh thử ngay không cần đăng ký.
+              </p>
+              <div class="portal-chips">
+                <span>12 Vùng Đất</span>
+                <span>Đấu Trường Blitz</span>
+                <span>Trải nghiệm ngay</span>
+              </div>
+              <a href="https://hocvien.trituetre.com.vn" target="_blank" rel="noopener" class="portal-btn btn-emerald">
+                <span>Vào Vương Quốc</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Portal 2: Làng Mầm Non -->
+          <article class="portal-card tilt-card reveal" data-accent="amber">
+            <div class="portal-media">
+              <img src="/images/art/portal-mamnon.jpg" alt="Làng Mầm Non 4 đến 6 tuổi — Chim Lạc" loading="lazy" />
+              <span class="portal-tag tag-amber">Khởi đầu 4–6 tuổi</span>
+            </div>
+            <div class="portal-body">
+              <div class="portal-domain">hocvien.trituetre.com.vn/mam-non</div>
+              <h3>Làng Mầm Non (4–6 tuổi)</h3>
+              <p>
+                Làng Cờ Cổ Tích dành riêng cho các bé mới làm quen cờ vua: đồng hành cùng chú Chim Lạc qua truyện kể có giọng nói ấm áp và hành trình 64 ô Bàn Cờ Anh Hùng.
+              </p>
+              <div class="portal-chips">
+                <span>Truyện kể có giọng đọc</span>
+                <span>Bàn Cờ 64 Ô</span>
+                <span>Thân thiện bé 4–6t</span>
+              </div>
+              <a href="https://hocvien.trituetre.com.vn/mam-non" target="_blank" rel="noopener" class="portal-btn btn-amber">
+                <span>Vào Làng Mầm Non</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Portal 3: Góc Kiến Woodpecker -->
+          <article class="portal-card tilt-card reveal" data-accent="royal">
+            <div class="portal-media">
+              <img src="/images/art/portal-gokien.jpg" alt="Góc Kiến — Luyện chiến thuật Woodpecker" loading="lazy" />
+              <span class="portal-tag tag-royal">Chiến Thuật Chuyên Sâu</span>
+            </div>
+            <div class="portal-body">
+              <div class="portal-domain">gokien.trituetre.com.vn</div>
+              <h3>Góc Kiến · Woodpecker Tactics</h3>
+              <p>
+                Nền tảng luyện phản xạ chiến thuật lặp lại có chu kỳ theo phương pháp Woodpecker — rèn tốc độ nhận diện đòn phối hợp, nâng lực tính toán cho học viên nâng cao &amp; đội tuyển.
+              </p>
+              <div class="portal-chips">
+                <span>Luyện chu kỳ Woodpecker</span>
+                <span>Tăng phản xạ chiến thuật</span>
+                <span>Theo dõi tiến độ</span>
+              </div>
+              <a href="https://gokien.trituetre.com.vn" target="_blank" rel="noopener" class="portal-btn btn-royal">
+                <span>Mở Góc Kiến</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Portal 4: Cộng đồng YouTube & Facebook -->
+          <article class="portal-card tilt-card reveal" data-accent="crimson">
+            <div class="portal-media">
+              <img src="/images/gallery/quang-ninh-stage.jpg" alt="Cộng đồng CLB Cờ Vua Trí Tuệ Trẻ trên YouTube và Facebook" loading="lazy" />
+              <span class="portal-tag tag-crimson">Cộng Đồng &amp; Kênh Học</span>
+            </div>
+            <div class="portal-body">
+              <div class="portal-domain">@CoVuaTriTueTre · clbcovuatrituetre</div>
+              <h3>Kênh YouTube &amp; Fanpage CLB</h3>
+              <p>
+                Kho ~200 video phân tích ván đấu từng nước, 37 dạng chiếu bí, bí mật cờ tàn trên YouTube cùng lịch khai giảng, hình ảnh lớp học và nhật ký giải đấu trên Facebook chính thức.
+              </p>
+              <div class="portal-chips">
+                <span>~200 Video bài giảng</span>
+                <span>14 Playlist chuyên đề</span>
+                <span>Tin giải đấu</span>
+              </div>
+              <div class="portal-btn-pair">
+                <a href="https://www.youtube.com/@CoVuaTriTueTre" target="_blank" rel="noopener" class="portal-btn btn-crimson" id="portal-yt-link">
+                  <span>YouTube</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a href="https://www.facebook.com/clbcovuatrituetre/" target="_blank" rel="noopener" class="portal-btn btn-outline-dark" id="portal-fb-link">
+                  <span>Facebook</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         SECTION 3: LỘ TRÌNH ĐÀO TẠO TƯƠNG TÁC & LỊCH HỌC
+    ════════════════════════════════════════════════════════════════════════ -->
+    <section class="section section-sand" id="roadmap">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">ĐÀO TẠO BÀI BẢN TỪ 4 TUỔI ĐẾN ĐỘI TUYỂN</span>
+          <h2 class="section-title">Lộ Trình &amp; Lịch Học Chính Thức</h2>
+          <p class="section-desc">
+            Chọn từng chặng bên dưới để xem mục tiêu ELO, kỹ năng trọng tâm và kết hợp học trực tiếp tại Bến Cát hoặc Online.
+          </p>
+        </div>
+
+        <!-- Interactive 5-stage roadmap selector -->
+        <div class="roadmap-shell reveal">
+          <div class="roadmap-rail" role="tablist" aria-label="Chọn giai đoạn đào tạo">
+            <button type="button" class="stage-tab active" role="tab" aria-selected="true" data-stage="0">
+              <span class="stage-num">01</span>
+              <span class="stage-title">Mầm Non</span>
+              <span class="stage-sub">4–6 tuổi</span>
+            </button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="1">
+              <span class="stage-num">02</span>
+              <span class="stage-title">Vỡ Lòng &amp; CĐ1</span>
+              <span class="stage-sub">&lt; 500 ELO</span>
+            </button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="2">
+              <span class="stage-num">03</span>
+              <span class="stage-title">Cấp Độ 2 &amp; 2+</span>
+              <span class="stage-sub">500–1200 ELO</span>
+            </button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="3">
+              <span class="stage-num">04</span>
+              <span class="stage-title">Cấp Độ 3–4 &amp; Tuyển</span>
+              <span class="stage-sub">1200–2000+ ELO</span>
+            </button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="4">
+              <span class="stage-num">05</span>
+              <span class="stage-title">Lớp Online</span>
+              <span class="stage-sub">1000–2600 ELO</span>
+            </button>
+          </div>
+
+          <div class="stage-detail-card" id="stage-detail-card">
+            <!-- Populated cleanly by main.js -->
+          </div>
+        </div>
+
+        <!-- Weekly Schedule Matrix -->
+        <div class="schedule-wrapper reveal">
+          <div class="schedule-top">
+            <div>
+              <h3 class="schedule-heading">Lịch Học Các Lớp CLB Trí Tuệ Trẻ</h3>
+              <p class="schedule-note">Cơ sở chính: 96A đường DB13, P. Bến Cát, TP.HCM · Có lớp liên kết trường học &amp; đội tuyển KV2</p>
+            </div>
+            <div class="tab-pills" role="tablist" aria-label="Lọc hình thức lịch học">
+              <button type="button" class="tab-pill active" data-sched-group="offline">Offline Bến Cát</button>
+              <button type="button" class="tab-pill" data-sched-group="online">Lớp Online</button>
+              <button type="button" class="tab-pill" data-sched-group="special">Lớp AI &amp; Mở rộng</button>
+            </div>
+          </div>
+
+          <div class="schedule-grid" id="schedule-grid">
+            <!-- Populated from /api/content schedules -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         SECTION 4: HLV TRƯỞNG & BẢNG VÀNG THÀNH TÍCH (ROYAL DARK ARENA)
+    ════════════════════════════════════════════════════════════════════════ -->
+    <section class="section section-royal" id="achievements">
+      <div class="chess-bg-pattern" aria-hidden="true"></div>
+      <div class="container relative-z">
+        <div class="section-header light reveal">
+          <span class="section-eyebrow gold">CHUYÊN MÔN &amp; DẤU MỐC THI ĐẤU</span>
+          <h2 class="section-title">HLV Trưởng &amp; Bảng Vàng Thành Tích</h2>
+          <p class="section-desc">
+            Đồng hành cùng học viên từ những giải phong trào đầu tiên tại Bến Cát đến các giải Vô địch Quốc gia và Đông Nam Á.
+          </p>
+        </div>
+
+        <!-- Head Coach Showcase -->
+        <div class="coach-card reveal">
+          <div class="coach-visual">
+            <img src="/images/gallery/asean-trophy.jpg" alt="Cúp Vô Địch và 4 HCV 24th ASEAN+ Singapore 2026" class="coach-photo" loading="lazy" />
+            <div class="coach-crest-badge">
+              <img src="/images/brand/crest-medallion.png" alt="Huy hiệu CLB Trí Tuệ Trẻ" width="58" height="58" />
+            </div>
+          </div>
+          <div class="coach-info">
+            <span class="coach-role" id="coach-title">HLV Tuyến Trẻ Đội Cờ Vua TP. Hồ Chí Minh</span>
+            <h3 class="coach-name" id="coach-name">HLV Trưởng Huỳnh Nguyễn Anh Quân</h3>
+            <p class="coach-bio" id="coach-bio">
+              Người sáng lập CLB Cờ Vua Trí Tuệ Trẻ (06/2023), trực tiếp xây dựng giáo trình từ vỡ lòng đến đội tuyển và nền tảng Học viện Online. Giành 1 HCV &amp; 2 HCB tại Đại hội TDTT TP.HCM lần 1, từng hòa Kiện tướng Quốc tế (IM), thắng Đại kiện tướng (GM) và biểu diễn đánh cờ bịt mắt 8 bàn.
+            </p>
+            <div class="coach-credentials">
+              <div class="cred-box">
+                <strong>1 HCV · 2 HCB</strong>
+                <span>Đại hội TDTT TP.HCM</span>
+              </div>
+              <div class="cred-box">
+                <strong>Đấu GM &amp; IM</strong>
+                <span>Thắng GM · Hòa IM</span>
+              </div>
+              <div class="cred-box">
+                <strong>8 Bàn Bịt Mắt</strong>
+                <span>Biểu diễn thực chiến</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured 2026 Chess Tour Banner -->
+        <div class="arena-hero-banner reveal">
+          <div class="arena-banner-img">
+            <img src="/images/gallery/asean-focus.jpg" alt="Kỳ thủ CLB Trí Tuệ Trẻ tại 24th ASEAN+ Age-Group Singapore 2026" loading="lazy" />
+          </div>
+          <div class="arena-banner-content">
+            <div class="arena-kicker">CHESS TOUR 2026 · DẤU ẤN LỊCH SỬ</div>
+            <h3>Từ Giải Các CLB Quốc Gia đến 24th ASEAN+ Singapore</h3>
+            <p>
+              Mùa hè 2026 ghi dấu hành trình thi đấu liên tiếp qua TP.HCM, Ninh Bình, Quảng Ninh, Bắc Ninh, Singapore và Quảng Trị với nhiều cột mốc vượt bậc.
+            </p>
+            <div class="arena-kpis">
+              <div class="kpi-item">
+                <span class="kpi-val">12 · 7 · 24</span>
+                <span class="kpi-lbl">HCV · HCB · HCĐ CLB QG 2026</span>
+              </div>
+              <div class="kpi-item">
+                <span class="kpi-val">4 HCV + CÚP</span>
+                <span class="kpi-lbl">24th ASEAN+ Singapore 2026</span>
+              </div>
+              <div class="kpi-item">
+                <span class="kpi-val">2 Tuyển Tỉnh</span>
+                <span class="kpi-lbl">Bước ngoặt từ tháng 10/2024</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Year-Filterable Achievements Grid -->
+        <div class="ach-toolbar reveal">
+          <h3 class="ach-subheading">Các Dấu Mốc &amp; Giải Đấu Nổi Bật</h3>
+          <div class="filter-chips dark" id="ach-filters">
+            <button type="button" class="filter-chip active" data-ach-year="all">Tất cả</button>
+            <button type="button" class="filter-chip" data-ach-year="2026">2026</button>
+            <button type="button" class="filter-chip" data-ach-year="2025">2025</button>
+            <button type="button" class="filter-chip" data-ach-year="2024">2024</button>
+          </div>
+        </div>
+
+        <div class="achievements-grid" id="achievements-grid">
+          <!-- Populated from /api/content achievements -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         SECTION 5: GÓC VIDEO YOUTUBE @CoVuaTriTueTre
+    ════════════════════════════════════════════════════════════════════════ -->
+    <section class="section section-ivory" id="videos">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <span class="section-eyebrow">KHO ~200 VIDEO BÀI GIẢNG MIỄN PHÍ</span>
+            <h2 class="section-title">Góc Video YouTube @CoVuaTriTueTre</h2>
+            <p class="section-desc-sm">
+              Phân tích ván đấu từng nước, 37 dạng chiếu bí, bí mật cờ tàn và bài giảng thực chiến — cập nhật tự động từ kênh CLB.
+            </p>
+          </div>
+          <a href="https://www.youtube.com/@CoVuaTriTueTre" target="_blank" rel="noopener" class="btn btn-outline-royal" id="yt-channel-btn">
+            <span>Mở kênh YouTube</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="filter-chips light reveal" id="yt-filters">
+          <button type="button" class="filter-chip active" data-yt-cat="Tất cả">Tất cả</button>
+        </div>
+
+        <div class="videos-grid" id="videos-grid">
+          <!-- Populated from /api/youtube -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         SECTION 6: THƯ VIỆN KHOẢNH KHẮC CLB
+    ════════════════════════════════════════════════════════════════════════ -->
+    <section class="section section-sand" id="gallery">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">NHẬT KÝ HÌNH ẢNH HOẠT ĐỘNG</span>
+          <h2 class="section-title">Thư Viện Khoảnh Khắc CLB</h2>
+          <p class="section-desc">
+            Hình ảnh thực tế từ các giải đấu Quốc gia – Quốc tế, lớp học tại Bến Cát, trường liên kết và đội tuyển KV2 TP.HCM.
+          </p>
+        </div>
+
+        <div class="filter-chips light center reveal" id="gallery-filters">
+          <button type="button" class="filter-chip active" data-gal-cat="all">Tất cả</button>
+          <button type="button" class="filter-chip" data-gal-cat="tournaments">Giải đấu</button>
+          <button type="button" class="filter-chip" data-gal-cat="classes">Lớp học Bến Cát</button>
+          <button type="button" class="filter-chip" data-gal-cat="school_team">Trường liên kết &amp; Đội tuyển</button>
+          <button type="button" class="filter-chip" data-gal-cat="community">Hoạt động CLB</button>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <!-- Populated from /api/content gallery -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         SECTION 7: HỆ SINH THÁI MỞ RỘNG (AI, GÓC SÁCH, NGOẠI NGỮ)
+    ════════════════════════════════════════════════════════════════════════ -->
+    <section class="section section-ivory section-compact" id="ecosystem">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">PHÁT TRIỂN TOÀN DIỆN CÙNG TRÍ TUỆ TRẺ</span>
+          <h2 class="section-title">Hoạt Động Bổ Trợ &amp; Đổi Mới</h2>
+          <p class="section-desc">
+            Bên cạnh Cờ Vua làm trung tâm, CLB mở rộng các hoạt động công nghệ AI miễn phí và định hướng rèn luyện tri thức đa lĩnh vực.
+          </p>
+        </div>
+
+        <div class="ecosystem-grid" id="ecosystem-grid">
+          <!-- Populated from /api/content programs -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         SECTION 8: LIÊN HỆ, ĐĂNG KÝ HỌC THỬ & FOOTER
+    ════════════════════════════════════════════════════════════════════════ -->
+    <section class="section section-royal contact-section" id="contact">
+      <div class="chess-bg-pattern" aria-hidden="true"></div>
+      <div class="container relative-z">
+        <div class="contact-grid">
+          <!-- Contact Details -->
+          <div class="contact-info reveal">
+            <span class="section-eyebrow gold">KẾT NỐI &amp; GHI DANH</span>
+            <h2 class="contact-title">Liên Hệ &amp; Đăng Ký Học Thử</h2>
+            <p class="contact-lead">
+              Phụ huynh có thể nhắn tin đăng ký kiểm tra trình độ đầu vào, học thử 1 buổi miễn phí hoặc nhận tư vấn lộ trình học Offline / Online phù hợp cho bé.
+            </p>
+
+            <div class="contact-cards">
+              <div class="info-tile">
+                <div class="info-icon">📍</div>
+                <div>
+                  <div class="info-label">Địa chỉ CLB (Cơ sở chính)</div>
+                  <div class="info-val" id="contact-address">96A đường DB13, phường Bến Cát, TP. Hồ Chí Minh</div>
+                  <a href="https://maps.google.com/?q=96A+%C4%91%C6%B0%E1%BB%9Dng+DB13,+ph%C6%B0%E1%BB%9Dng+B%E1%BA%BFn+C%C3%A1t" target="_blank" rel="noopener" class="info-sublink">Mở bản đồ Google Maps ↗</a>
+                </div>
+              </div>
+
+              <div class="info-tile">
+                <div class="info-icon">📞</div>
+                <div>
+                  <div class="info-label">Hotline / Zalo tư vấn trực tiếp</div>
+                  <a href="tel:0382917357" class="info-val info-phone" id="contact-phone-link">0382 917 357</a>
+                  <div class="info-sublinks">
+                    <a href="https://zalo.me/0382917357" target="_blank" rel="noopener" class="info-sublink" id="contact-zalo-link">Nhắn Zalo ↗</a>
+                    <span>·</span>
+                    <a href="https://www.facebook.com/clbcovuatrituetre/" target="_blank" rel="noopener" class="info-sublink" id="contact-fb-link">Fanpage Facebook ↗</a>
+                    <span>·</span>
+                    <a href="https://www.youtube.com/@CoVuaTriTueTre" target="_blank" rel="noopener" class="info-sublink" id="contact-yt-link">YouTube ↗</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="info-tile" id="email-tile" hidden>
+                <div class="info-icon">✉️</div>
+                <div>
+                  <div class="info-label">Email liên hệ</div>
+                  <a href="#" class="info-val" id="contact-email-link"></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Registration Form -->
+          <div class="contact-form-card reveal">
+            <h3>Gửi thông tin đăng ký học thử</h3>
+            <p class="form-sub">CLB sẽ liên hệ lại trong thời gian sớm nhất để xếp lịch phù hợp.</p>
+
+            <form id="contact-form">
+              <div class="form-row">
+                <div class="field">
+                  <label for="msg-name">Họ tên Phụ huynh / Học viên *</label>
+                  <input type="text" id="msg-name" required placeholder="Ví dụ: Anh Minh (bé 7 tuổi)" />
+                </div>
+                <div class="field">
+                  <label for="msg-phone">Số điện thoại / Zalo *</label>
+                  <input type="tel" id="msg-phone" required placeholder="09xx xxx xxx" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="msg-interest">Chương trình quan tâm</label>
+                  <select id="msg-interest">
+                    <option value="Lớp Vỡ lòng (Từ 5 tuổi - Offline Bến Cát)">Lớp Vỡ lòng (Từ 5 tuổi - Offline Bến Cát)</option>
+                    <option value="Làng Mầm Non Online (4–6 tuổi)">Làng Mầm Non Online (4–6 tuổi)</option>
+                    <option value="Lớp Cấp độ 1 (<500 ELO - Offline)">Lớp Cấp độ 1 (&lt;500 ELO - Offline)</option>
+                    <option value="Lớp Cấp độ 2 & 2+ (500–1200 ELO - Offline)">Lớp Cấp độ 2 &amp; 2+ (500–1200 ELO - Offline)</option>
+                    <option value="Lớp Cấp độ 3–4 / Đội tuyển (Offline)">Lớp Cấp độ 3–4 / Đội tuyển (Offline)</option>
+                    <option value="Lớp Online (Sơ / Trung / Cao cấp)">Lớp Online (Sơ / Trung / Cao cấp)</option>
+                    <option value="Tư vấn Học viện Online & Góc Kiến">Tư vấn Học viện Online &amp; Góc Kiến</option>
+                    <option value="Lớp Tạo Ứng Dụng Bằng AI (Miễn phí)">Lớp Tạo Ứng Dụng Bằng AI (Miễn phí)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="msg-email">Email (không bắt buộc)</label>
+                  <input type="email" id="msg-email" placeholder="email@example.com" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="msg-body">Độ tuổi, trình độ hiện tại hoặc lời nhắn *</label>
+                <textarea id="msg-body" rows="3" required placeholder="Bé đã biết luật cờ vua chưa, muốn học thứ 7–CN hay buổi tối, học Offline tại Bến Cát hay Online..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-gold btn-full" id="contact-submit">
+                <span>Gửi đăng ký học thử</span>
+                <span aria-hidden="true">→</span>
+              </button>
+
+              <div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Royal Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="/images/brand/crest-medallion.png" alt="Logo CLB Trí Tuệ Trẻ" width="48" height="48" />
+        <div>
+          <div class="footer-title">CLB CỜ VUA TRÍ TUỆ TRẺ</div>
+          <div class="footer-copy" id="footer-text">© 2026 CLB Cờ Vua Trí Tuệ Trẻ — 96A đường DB13, phường Bến Cát, TP. Hồ Chí Minh.</div>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://hocvien.trituetre.com.vn" target="_blank" rel="noopener">Vương Quốc Cờ Vua</a>
+        <a href="https://hocvien.trituetre.com.vn/mam-non" target="_blank" rel="noopener">Làng Mầm Non</a>
+        <a href="https://gokien.trituetre.com.vn" target="_blank" rel="noopener">Góc Kiến</a>
+        <a href="https://www.youtube.com/@CoVuaTriTueTre" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.facebook.com/clbcovuatrituetre/" target="_blank" rel="noopener">Facebook</a>
+        <a href="/admin">Quản trị</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- YouTube Video Cinema Modal -->
+  <div class="modal-backdrop" id="video-modal" hidden aria-modal="true" role="dialog" aria-labelledby="video-modal-title">
+    <div class="video-modal-box">
+      <div class="video-modal-head">
+        <h3 id="video-modal-title">Video bài giảng</h3>
+        <button type="button" class="modal-close-btn" id="video-modal-close" aria-label="Đóng video">✕</button>
+      </div>
+      <div class="video-embed-wrap">
+        <iframe id="video-modal-iframe" src="" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
     </div>
   </div>
-</section>
 
-<!-- ═══════════════════════════════════════════════════════════
-     FOOTER
-════════════════════════════════════════════════════════════ -->
-<footer class="footer">
-  <div class="footer-container">
-    <div class="footer-brand">
-      <span class="logo-icon">♟</span>
-      <span class="logo-text">Trí Tuệ Trẻ</span>
+  <!-- Fullscreen Gallery Lightbox -->
+  <div class="modal-backdrop" id="lightbox-modal" hidden aria-modal="true" role="dialog" aria-label="Xem ảnh phóng to">
+    <button type="button" class="lightbox-nav prev" id="lb-prev" aria-label="Ảnh trước">‹</button>
+    <div class="lightbox-content">
+      <button type="button" class="modal-close-btn lightbox-close" id="lb-close" aria-label="Đóng ảnh">✕</button>
+      <img id="lb-img" src="" alt="" />
+      <div class="lightbox-caption">
+        <span id="lb-caption-text"></span>
+        <span class="lightbox-counter" id="lb-counter"></span>
+      </div>
     </div>
-    <p class="footer-text" id="footer-text">© 2026 CLB Trí Tuệ Trẻ. All rights reserved.</p>
-    <div class="footer-links">
-      <a href="https://hocvien.trituetre.com.vn" target="_blank" rel="noopener">Học Viện Online</a>
-      <a href="/admin">Admin</a>
-    </div>
+    <button type="button" class="lightbox-nav next" id="lb-next" aria-label="Ảnh tiếp theo">›</button>
   </div>
-</footer>
 
-
-<!-- Schedule Modal -->
-<div class="schedule-modal" id="schedule-modal">
-  <div class="schedule-modal-content">
-    <button class="schedule-modal-close" id="schedule-modal-close">✕</button>
-    <h3 class="schedule-title">Lịch Học Cờ Vua</h3>
-    
-    <div class="schedule-tabs">
-      <div class="schedule-tab active" data-target="pane-offline">Offline (Tại CLB)</div>
-      <div class="schedule-tab" data-target="pane-online">Online (Trực tuyến)</div>
-    </div>
-    
-    <div class="schedule-pane active" id="pane-offline">
-      <table class="schedule-table">
-        <thead>
-          <tr>
-            <th>Lớp</th>
-            <th>Lịch học</th>
-            <th>Thời gian</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Cơ bản</td>
-            <td>Thứ 7 & CN</td>
-            <td>08:00 - 09:30</td>
-          </tr>
-          <tr>
-            <td>Nâng cao 1</td>
-            <td>Thứ 7 & CN</td>
-            <td>09:30 - 11:00</td>
-          </tr>
-          <tr>
-            <td>Đội tuyển</td>
-            <td>Thứ 3 & Thứ 5</td>
-            <td>18:00 - 20:00</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    
-    <div class="schedule-pane" id="pane-online">
-      <table class="schedule-table">
-        <thead>
-          <tr>
-            <th>Lớp</th>
-            <th>Lịch học</th>
-            <th>Thời gian</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Cơ bản (Online)</td>
-            <td>Thứ 2 & Thứ 4</td>
-            <td>19:00 - 20:30</td>
-          </tr>
-          <tr>
-            <td>Nâng cao (Online)</td>
-            <td>Thứ 4 & Thứ 6</td>
-            <td>19:00 - 20:30</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
-\n<!-- Lightbox -->
-<div class="lightbox" id="lightbox">
-  <button class="lightbox-close" id="lightbox-close">✕</button>
-  <img src="" alt="" id="lightbox-img" />
-  <p class="lightbox-caption" id="lightbox-caption"></p>
-</div>
-
-<script src="/js/main.js"></script>
+  <script src="/js/main.js"></script>
 </body>
 </html>

@@ -3,254 +3,310 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin — CLB Trí Tuệ Trẻ</title>
+  <title>Quản Trị CMS — CLB Cờ Vua Trí Tuệ Trẻ</title>
+  <link rel="icon" type="image/png" href="/images/brand/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&subset=vietnamese&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/admin.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>" />
 </head>
 <body>
-
-<!-- LOGIN OVERLAY -->
-<div class="login-overlay" id="login-overlay">
-  <div class="login-card">
-    <div class="login-logo">
-      <span class="logo-icon">♟</span>
-      <span>Admin Dashboard</span>
-    </div>
-    <h2>Đăng nhập quản trị</h2>
-    <form id="login-form">
-      <div class="field">
-        <label>Tên đăng nhập</label>
-        <input type="text" id="login-username" placeholder="admin" required autocomplete="username" />
+  <!-- LOGIN OVERLAY -->
+  <div class="login-overlay" id="login-overlay">
+    <div class="login-card">
+      <div class="login-crest">
+        <img src="/images/brand/crest-medallion.png" alt="Logo CLB" width="68" height="68" />
       </div>
-      <div class="field">
-        <label>Mật khẩu</label>
-        <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password" />
-      </div>
-      <button type="submit" class="btn-login" id="login-btn">Đăng nhập</button>
-      <div id="login-error" class="login-error"></div>
-    </form>
-    <a href="/" class="back-link">← Về trang chủ</a>
-  </div>
-</div>
-
-<!-- ADMIN LAYOUT -->
-<div class="admin-layout" id="admin-layout" style="display:none">
-
-  <!-- Sidebar -->
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-      <span class="logo-icon">♟</span>
-      <span class="sidebar-title">Trí Tuệ Trẻ</span>
-    </div>
-    <nav class="sidebar-nav">
-      <button class="nav-item active" data-section="hero">🏠 Hero & Tổng quát</button>
-      <button class="nav-item" data-section="about">📖 Giới thiệu</button>
-      <button class="nav-item" data-section="stats">📊 Thống kê</button>
-      <button class="nav-item" data-section="activities">⚡ Hoạt động</button>
-      <button class="nav-item" data-section="achievements">🏆 Thành tích</button>
-      <button class="nav-item" data-section="gallery">🖼️ Thư viện ảnh</button>
-      <button class="nav-item" data-section="programs">🎓 Chương trình</button>
-      <button class="nav-item" data-section="contact">📞 Liên hệ</button>
-      <button class="nav-item" data-section="messages">✉️ Tin nhắn <span class="unread-badge" id="unread-badge" style="display:none">0</span></button>
-    </nav>
-    <div class="sidebar-footer">
-      <a href="/" target="_blank" class="preview-btn">👁 Xem trang chủ</a>
-      <button class="logout-btn" id="logout-btn">Đăng xuất</button>
-    </div>
-  </aside>
-
-  <!-- Main content -->
-  <main class="admin-main" id="admin-main">
-    <div class="admin-topbar">
-      <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
-      <h1 class="page-title" id="page-title">Hero & Tổng quát</h1>
-      <div class="topbar-right">
-        <span class="admin-user" id="admin-user">admin</span>
-      </div>
-    </div>
-
-    <!-- ── SECTION: HERO ── -->
-    <div class="admin-section active" id="section-hero">
-      <div class="section-card">
-        <h3 class="card-title">🏠 Cấu hình Hero Section</h3>
-        <div class="form-grid">
-          <div class="field full">
-            <label>Tiêu đề chính (dùng " - " để xuống dòng + gradient)</label>
-            <input type="text" id="hero_title" placeholder="CLB Trí Tuệ Trẻ - Nơi rèn luyện tư duy" />
-          </div>
-          <div class="field full">
-            <label>Tagline phụ</label>
-            <input type="text" id="hero_subtitle" placeholder="Nơi rèn luyện tư duy — Nơi khơi nguồn trí tuệ" />
-          </div>
-          <div class="field">
-            <label>Text nút CTA</label>
-            <input type="text" id="hero_cta_text" placeholder="Khám phá Học Viện" />
-          </div>
-          <div class="field">
-            <label>Link nút CTA</label>
-            <input type="url" id="hero_cta_link" placeholder="https://hocvien.trituetre.com.vn" />
-          </div>
+      <div class="login-kicker">ROYAL CHESS PORTAL · CMS</div>
+      <h2>Đăng nhập Quản trị</h2>
+      <p class="login-sub">Quản lý nội dung trang chủ trituetre.com.vn</p>
+      <form id="login-form">
+        <div class="field">
+          <label for="login-username">Tên đăng nhập</label>
+          <input type="text" id="login-username" placeholder="admin" required autocomplete="username" />
         </div>
-        <button class="btn-save" onclick="saveSettings(['hero_title','hero_subtitle','hero_cta_text','hero_cta_link'])">💾 Lưu Hero</button>
-      </div>
-
-      <div class="section-card">
-        <h3 class="card-title">🔍 SEO Settings</h3>
-        <div class="form-grid">
-          <div class="field full">
-            <label>Title tag (tab trình duyệt)</label>
-            <input type="text" id="seo_title" placeholder="CLB Trí Tuệ Trẻ — Cờ Vua & Tư Duy" />
-          </div>
-          <div class="field full">
-            <label>Meta description</label>
-            <textarea id="seo_description" rows="3" placeholder="Mô tả ngắn về CLB..."></textarea>
-          </div>
+        <div class="field">
+          <label for="login-password">Mật khẩu</label>
+          <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password" />
         </div>
-        <button class="btn-save" onclick="saveSettings(['seo_title','seo_description'])">💾 Lưu SEO</button>
-      </div>
-
-      <div class="section-card">
-        <h3 class="card-title">📝 Footer</h3>
-        <div class="field full">
-          <label>Footer text</label>
-          <input type="text" id="footer_text" />
-        </div>
-        <button class="btn-save" onclick="saveSettings(['footer_text'])">💾 Lưu Footer</button>
-      </div>
-    </div>
-
-    <!-- ── SECTION: ABOUT ── -->
-    <div class="admin-section" id="section-about">
-      <div class="section-card">
-        <h3 class="card-title">📖 Phần Giới thiệu CLB</h3>
-        <div class="form-grid">
-          <div class="field full">
-            <label>Tiêu đề section</label>
-            <input type="text" id="about_title" placeholder="Về CLB Trí Tuệ Trẻ" />
-          </div>
-          <div class="field full">
-            <label>Nội dung (đoạn văn)</label>
-            <textarea id="about_content" rows="6" placeholder="Mô tả về CLB..."></textarea>
-          </div>
-        </div>
-        <button class="btn-save" onclick="saveSettings(['about_title','about_content'])">💾 Lưu Giới thiệu</button>
-      </div>
-    </div>
-
-    <!-- ── SECTION: STATS ── -->
-    <div class="admin-section" id="section-stats">
-      <div class="section-card">
-        <h3 class="card-title">📊 Các số liệu thống kê</h3>
-        <div id="stats-list" class="items-list"></div>
-        <button class="btn-add" onclick="addStat()">+ Thêm số liệu</button>
-      </div>
-    </div>
-
-    <!-- ── SECTION: ACTIVITIES ── -->
-    <div class="admin-section" id="section-activities">
-      <div class="section-card">
-        <h3 class="card-title">⚡ Quản lý Hoạt động</h3>
-        <div id="activities-list" class="items-list"></div>
-        <button class="btn-add" onclick="addActivity()">+ Thêm hoạt động</button>
-      </div>
-    </div>
-
-    <!-- ── SECTION: ACHIEVEMENTS ── -->
-    <div class="admin-section" id="section-achievements">
-      <div class="section-card">
-        <h3 class="card-title">🏆 Quản lý Thành tích</h3>
-        <div id="achievements-list" class="items-list"></div>
-        <button class="btn-add" onclick="addAchievement()">+ Thêm thành tích</button>
-      </div>
-    </div>
-
-    <!-- ── SECTION: GALLERY ── -->
-    <div class="admin-section" id="section-gallery">
-      <div class="section-card">
-        <h3 class="card-title">🖼️ Thư viện ảnh</h3>
-        <div class="upload-area" id="upload-area">
-          <input type="file" id="gallery-upload" accept="image/*" multiple style="display:none" />
-          <div class="upload-placeholder" id="upload-placeholder" onclick="document.getElementById('gallery-upload').click()">
-            <span class="upload-icon">📁</span>
-            <strong>Click để chọn ảnh</strong>
-            <span>hoặc kéo thả vào đây</span>
-            <small>PNG, JPG, WEBP — Tối đa 5MB/ảnh</small>
-          </div>
-        </div>
-        <div id="gallery-list" class="gallery-admin-grid"></div>
-      </div>
-    </div>
-
-    <!-- ── SECTION: PROGRAMS ── -->
-    <div class="admin-section" id="section-programs">
-      <div class="section-card">
-        <h3 class="card-title">🎓 Quản lý Chương trình học</h3>
-        <div id="programs-list" class="items-list"></div>
-        <button class="btn-add" onclick="addProgram()">+ Thêm chương trình</button>
-      </div>
-    </div>
-
-    <!-- ── SECTION: CONTACT ── -->
-    <div class="admin-section" id="section-contact">
-      <div class="section-card">
-        <h3 class="card-title">📞 Thông tin liên hệ</h3>
-        <div class="form-grid">
-          <div class="field full">
-            <label>Địa chỉ</label>
-            <input type="text" id="contact_address" placeholder="TP. Hồ Chí Minh, Việt Nam" />
-          </div>
-          <div class="field">
-            <label>Số điện thoại</label>
-            <input type="text" id="contact_phone" placeholder="0901 234 567" />
-          </div>
-          <div class="field">
-            <label>Email</label>
-            <input type="email" id="contact_email" placeholder="info@trituetre.com.vn" />
-          </div>
-          <div class="field">
-            <label>Link Facebook</label>
-            <input type="url" id="contact_facebook" placeholder="https://facebook.com/..." />
-          </div>
-          <div class="field">
-            <label>Link Zalo</label>
-            <input type="url" id="contact_zalo" placeholder="https://zalo.me/..." />
-          </div>
-        </div>
-        <button class="btn-save" onclick="saveSettings(['contact_address','contact_phone','contact_email','contact_facebook','contact_zalo'])">💾 Lưu thông tin liên hệ</button>
-      </div>
-    </div>
-
-    <!-- ── SECTION: MESSAGES ── -->
-    <div class="admin-section" id="section-messages">
-      <div class="section-card">
-        <h3 class="card-title">✉️ Tin nhắn từ khách</h3>
-        <div id="messages-list" class="messages-list"></div>
-      </div>
-    </div>
-
-  </main>
-</div>
-
-<!-- MODAL -->
-<div class="modal-overlay" id="modal-overlay" style="display:none">
-  <div class="modal" id="modal">
-    <div class="modal-header">
-      <h3 id="modal-title">Thêm mới</h3>
-      <button onclick="closeModal()" class="modal-close">✕</button>
-    </div>
-    <div class="modal-body" id="modal-body"></div>
-    <div class="modal-footer">
-      <button class="btn-cancel" onclick="closeModal()">Hủy</button>
-      <button class="btn-save" id="modal-save-btn">💾 Lưu</button>
+        <button type="submit" class="btn-gold btn-full" id="login-btn">Đăng nhập</button>
+        <div id="login-error" class="login-error"></div>
+      </form>
+      <a href="/" class="back-link">← Quay lại trang chủ</a>
     </div>
   </div>
-</div>
 
-<!-- TOAST -->
-<div class="toast-container" id="toast-container"></div>
+  <!-- ADMIN WORKSPACE -->
+  <div class="admin-layout" id="admin-layout" style="display:none">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <img src="/images/brand/crest-medallion.png" alt="Logo" width="38" height="38" />
+        <div>
+          <div class="sidebar-title">Trí Tuệ Trẻ</div>
+          <div class="sidebar-sub">Quản trị nội dung</div>
+        </div>
+      </div>
 
-<script src="/js/admin.js"></script>
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-section="messages">✉️ Đăng ký &amp; Tin nhắn <span class="unread-badge" id="unread-badge" style="display:none">0</span></button>
+        <button type="button" class="nav-item" data-section="hero">🏰 Hero &amp; Thông báo</button>
+        <button type="button" class="nav-item" data-section="schedules">📅 Lịch học các lớp</button>
+        <button type="button" class="nav-item" data-section="achievements">🏆 HLV &amp; Thành tích</button>
+        <button type="button" class="nav-item" data-section="gallery">🖼️ Thư viện ảnh</button>
+        <button type="button" class="nav-item" data-section="stats">📊 Số liệu nổi bật</button>
+        <button type="button" class="nav-item" data-section="programs">🌱 Hệ sinh thái mở rộng</button>
+        <button type="button" class="nav-item" data-section="contact">📞 Liên hệ &amp; YouTube</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="/" target="_blank" class="preview-btn">👁 Xem trang chủ ↗</a>
+        <button type="button" class="logout-btn" id="logout-btn">Đăng xuất</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+          <h1 class="page-title" id="page-title">Đăng ký &amp; Tin nhắn</h1>
+        </div>
+        <div class="topbar-right">
+          <span class="admin-user-pill">♟ <span id="admin-user">admin</span></span>
+        </div>
+      </header>
+
+      <!-- MESSAGES -->
+      <section class="admin-section active" id="section-messages">
+        <div class="section-card">
+          <div class="card-head-row">
+            <h3 class="card-title">✉️ Tin nhắn &amp; Đăng ký học thử từ Phụ huynh</h3>
+            <button type="button" class="btn-secondary" onclick="loadMessages()">↻ Tải lại</button>
+          </div>
+          <div id="messages-list" class="items-list"></div>
+        </div>
+      </section>
+
+      <!-- HERO & ANNOUNCEMENT -->
+      <section class="admin-section" id="section-hero">
+        <div class="section-card">
+          <h3 class="card-title">📣 Dải thông báo đầu trang</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="announcement_enabled">Hiển thị dải thông báo</label>
+              <select id="announcement_enabled">
+                <option value="1">Bật (Hiển thị)</option>
+                <option value="0">Tắt</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="announcement_text">Nội dung thông báo</label>
+              <input type="text" id="announcement_text" />
+            </div>
+          </div>
+          <button type="button" class="btn-gold" onclick="saveSettings(['announcement_enabled','announcement_text'])">💾 Lưu thông báo</button>
+        </div>
+
+        <div class="section-card">
+          <h3 class="card-title">🏰 Cấu hình Hero đầu trang</h3>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="hero_badge">Nhãn trên tiêu đề (Eyebrow)</label>
+              <input type="text" id="hero_badge" />
+            </div>
+            <div class="field">
+              <label for="hero_title">Dòng tiêu đề 1</label>
+              <input type="text" id="hero_title" />
+            </div>
+            <div class="field">
+              <label for="hero_title_highlight">Dòng tiêu đề nhấn màu vàng</label>
+              <input type="text" id="hero_title_highlight" />
+            </div>
+            <div class="field full">
+              <label for="hero_subtitle">Mô tả ngắn dưới tiêu đề</label>
+              <textarea id="hero_subtitle" rows="3"></textarea>
+            </div>
+            <div class="field">
+              <label for="hero_cta_text">Chữ trên nút chính</label>
+              <input type="text" id="hero_cta_text" />
+            </div>
+            <div class="field">
+              <label for="hero_cta_link">Đường dẫn nút chính</label>
+              <input type="url" id="hero_cta_link" />
+            </div>
+          </div>
+          <button type="button" class="btn-gold" onclick="saveSettings(['hero_badge','hero_title','hero_title_highlight','hero_subtitle','hero_cta_text','hero_cta_link'])">💾 Lưu Hero</button>
+        </div>
+
+        <div class="section-card">
+          <h3 class="card-title">🔍 SEO &amp; Chân trang (Footer)</h3>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="seo_title">Tiêu đề trình duyệt (Title tag)</label>
+              <input type="text" id="seo_title" />
+            </div>
+            <div class="field full">
+              <label for="seo_description">Mô tả SEO</label>
+              <textarea id="seo_description" rows="2"></textarea>
+            </div>
+            <div class="field full">
+              <label for="footer_text">Dòng bản quyền Footer</label>
+              <input type="text" id="footer_text" />
+            </div>
+          </div>
+          <button type="button" class="btn-gold" onclick="saveSettings(['seo_title','seo_description','footer_text'])">💾 Lưu SEO &amp; Footer</button>
+        </div>
+      </section>
+
+      <!-- SCHEDULES -->
+      <section class="admin-section" id="section-schedules">
+        <div class="section-card">
+          <div class="card-head-row">
+            <h3 class="card-title">📅 Lịch học các lớp (Offline / Online / Lớp AI)</h3>
+            <button type="button" class="btn-gold" onclick="openScheduleModal()">+ Thêm lớp mới</button>
+          </div>
+          <div id="schedules-list" class="items-list"></div>
+        </div>
+      </section>
+
+      <!-- COACH & ACHIEVEMENTS -->
+      <section class="admin-section" id="section-achievements">
+        <div class="section-card">
+          <h3 class="card-title">🎓 Thông tin HLV Trưởng</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="coach_name">Tên HLV</label>
+              <input type="text" id="coach_name" />
+            </div>
+            <div class="field">
+              <label for="coach_title">Chức danh</label>
+              <input type="text" id="coach_title" />
+            </div>
+            <div class="field full">
+              <label for="coach_bio">Giới thiệu chuyên môn</label>
+              <textarea id="coach_bio" rows="3"></textarea>
+            </div>
+          </div>
+          <button type="button" class="btn-gold" onclick="saveSettings(['coach_name','coach_title','coach_bio'])">💾 Lưu thông tin HLV</button>
+        </div>
+
+        <div class="section-card">
+          <div class="card-head-row">
+            <h3 class="card-title">🏆 Bảng vàng Thành tích &amp; Dấu mốc</h3>
+            <button type="button" class="btn-gold" onclick="openAchievementModal()">+ Thêm thành tích</button>
+          </div>
+          <div id="achievements-list" class="items-list"></div>
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+      <section class="admin-section" id="section-gallery">
+        <div class="section-card">
+          <h3 class="card-title">🖼️ Thư viện ảnh hoạt động</h3>
+          <div class="upload-bar">
+            <div class="field">
+              <label for="gal-upload-cat">Nhóm ảnh khi tải lên</label>
+              <select id="gal-upload-cat">
+                <option value="tournaments">Giải đấu</option>
+                <option value="classes">Lớp học Bến Cát</option>
+                <option value="school_team">Trường liên kết &amp; Đội tuyển</option>
+                <option value="community">Hoạt động CLB</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="gal-upload-cap">Chú thích mặc định (có thể sửa sau)</label>
+              <input type="text" id="gal-upload-cap" placeholder="Nhập chú thích ảnh..." />
+            </div>
+            <div class="field">
+              <label>&nbsp;</label>
+              <input type="file" id="gallery-upload" accept="image/*" multiple style="display:none" />
+              <button type="button" class="btn-gold" onclick="document.getElementById('gallery-upload').click()">📁 Chọn &amp; Tải ảnh lên</button>
+            </div>
+          </div>
+          <div id="gallery-list" class="gallery-admin-grid"></div>
+        </div>
+      </section>
+
+      <!-- STATS -->
+      <section class="admin-section" id="section-stats">
+        <div class="section-card">
+          <div class="card-head-row">
+            <h3 class="card-title">📊 4 Ô số liệu nổi bật trên Hero</h3>
+            <button type="button" class="btn-gold" onclick="openStatModal()">+ Thêm số liệu</button>
+          </div>
+          <div id="stats-list" class="items-list"></div>
+        </div>
+      </section>
+
+      <!-- PROGRAMS / ECOSYSTEM -->
+      <section class="admin-section" id="section-programs">
+        <div class="section-card">
+          <div class="card-head-row">
+            <h3 class="card-title">🌱 Hoạt động Bổ trợ &amp; Hệ sinh thái Mở rộng</h3>
+            <button type="button" class="btn-gold" onclick="openProgramModal()">+ Thêm chương trình</button>
+          </div>
+          <div id="programs-list" class="items-list"></div>
+        </div>
+      </section>
+
+      <!-- CONTACT & YOUTUBE -->
+      <section class="admin-section" id="section-contact">
+        <div class="section-card">
+          <h3 class="card-title">📞 Thông tin Liên hệ &amp; Kênh Cộng đồng</h3>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="contact_address">Địa chỉ CLB</label>
+              <input type="text" id="contact_address" />
+            </div>
+            <div class="field">
+              <label for="contact_phone">Số điện thoại / Hotline</label>
+              <input type="text" id="contact_phone" />
+            </div>
+            <div class="field">
+              <label for="contact_zalo">Link Zalo</label>
+              <input type="url" id="contact_zalo" />
+            </div>
+            <div class="field">
+              <label for="contact_email">Email (để trống nếu không hiển thị)</label>
+              <input type="email" id="contact_email" />
+            </div>
+            <div class="field">
+              <label for="contact_facebook">Fanpage Facebook</label>
+              <input type="url" id="contact_facebook" />
+            </div>
+            <div class="field">
+              <label for="contact_youtube">Link kênh YouTube</label>
+              <input type="url" id="contact_youtube" />
+            </div>
+            <div class="field">
+              <label for="youtube_channel_id">YouTube Channel ID (đồng bộ RSS)</label>
+              <input type="text" id="youtube_channel_id" />
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-gold" onclick="saveSettings(['contact_address','contact_phone','contact_zalo','contact_email','contact_facebook','contact_youtube','youtube_channel_id'])">💾 Lưu thông tin liên hệ</button>
+            <button type="button" class="btn-secondary" onclick="refreshYouTube()">↻ Đồng bộ video YouTube mới nhất</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal-overlay" style="display:none">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Chỉnh sửa</h3>
+        <button type="button" onclick="closeModal()" class="modal-close">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeModal()">Hủy</button>
+        <button type="button" class="btn-gold" id="modal-save-btn">💾 Lưu thay đổi</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="/js/admin.js"></script>
 </body>
 </html>

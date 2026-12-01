@@ -1,4 +1,8 @@
-node_modules/
-uploads/
+﻿node_modules/
+uploads/*
+!uploads/.gitkeep
+data/
 *.db
+*.db-shm
+*.db-wal
 .env

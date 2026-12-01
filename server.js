@@ -21,7 +21,7 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use(cookieParser());
 
-// Force UTF-8 charset for all HTML responses
+// Force UTF-8 charset for HTML responses
 app.use((req, res, next) => {
   const send = res.send.bind(res);
   res.send = function(body) {
@@ -34,17 +34,15 @@ app.use((req, res, next) => {
 });
 
 // ─── STATIC FILES ─────────────────────────────────────────────────────────────
+app.use('/images', express.static(path.join(__dirname, 'public', 'images'), {
+  maxAge: '7d',
+}));
+
 app.use(express.static(path.join(__dirname, 'public'), {
   setHeaders: (res, filePath) => {
-    if (filePath.endsWith('.html')) {
-      res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    }
-    if (filePath.endsWith('.css')) {
-      res.setHeader('Content-Type', 'text/css; charset=utf-8');
-    }
-    if (filePath.endsWith('.js')) {
-      res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
-    }
+    if (filePath.endsWith('.html')) res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    if (filePath.endsWith('.css')) res.setHeader('Content-Type', 'text/css; charset=utf-8');
+    if (filePath.endsWith('.js')) res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
   }
 }));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
@@ -67,8 +65,8 @@ async function start() {
   try {
     await migrate();
     app.listen(PORT, '0.0.0.0', () => {
-      console.log(`🌐 Trí Tuệ Trẻ website running on port ${PORT}`);
-      console.log(`🔑 Admin dashboard ready`);
+      console.log(`🌐 Trí Tuệ Trẻ Royal Chess Portal running on port ${PORT}`);
+      console.log(`🔑 Admin dashboard ready at /admin`);
     });
   } catch (err) {
     console.error('Failed to start server:', err);
